@@ -7,13 +7,15 @@ namespace TomasVotruba\TypeCoverage\Collectors;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Collectors\Collector;
+use PHPStan\Collectors\CollectorWithPaths;
 
 /**
  * @see \TomasVotruba\TypeCoverage\Rules\ReturnTypeCoverageRule
  */
-final class ReturnTypeDeclarationCollector implements Collector
+final class ReturnTypeDeclarationCollector implements CollectorWithPaths
 {
+    use TransformsTraitFilePath;
+
     public function getNodeType(): string
     {
         return ClassMethod::class;

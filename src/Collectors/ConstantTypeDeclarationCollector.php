@@ -7,15 +7,17 @@ namespace TomasVotruba\TypeCoverage\Collectors;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\ClassConst;
 use PHPStan\Analyser\Scope;
-use PHPStan\Collectors\Collector;
+use PHPStan\Collectors\CollectorWithPaths;
 use PHPStan\Node\ClassConstantsNode;
 use PHPStan\Reflection\ClassReflection;
 
 /**
  * @see \TomasVotruba\TypeCoverage\Rules\ConstantTypeCoverageRule
  */
-final class ConstantTypeDeclarationCollector implements Collector
+final class ConstantTypeDeclarationCollector implements CollectorWithPaths
 {
+    use TransformsTraitFilePath;
+
     /**
      * @return class-string<Node>
      */
