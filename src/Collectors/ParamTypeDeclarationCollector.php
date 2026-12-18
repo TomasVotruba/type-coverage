@@ -9,14 +9,16 @@ use PhpParser\Node;
 use PhpParser\Node\FunctionLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PHPStan\Analyser\Scope;
-use PHPStan\Collectors\Collector;
+use PHPStan\Collectors\CollectorWithPaths;
 use PHPStan\Reflection\ClassReflection;
 
 /**
  * @see \TomasVotruba\TypeCoverage\Rules\ParamTypeCoverageRule
  */
-final class ParamTypeDeclarationCollector implements Collector
+final class ParamTypeDeclarationCollector implements CollectorWithPaths
 {
+    use TransformsTraitFilePath;
+
     public function getNodeType(): string
     {
         return FunctionLike::class;

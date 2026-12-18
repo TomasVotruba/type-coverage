@@ -6,7 +6,7 @@
     "keywords": ["static analysis", "phpstan-extension"],
     "require": {
         "php": ">=7.4",
-        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan": "^2.2.9",
         "entropy/entropy": "^0.4.23"
     },
     "require-dev": {

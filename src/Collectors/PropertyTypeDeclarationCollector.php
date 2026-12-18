@@ -8,15 +8,17 @@ use PhpParser\Comment\Doc;
 use PhpParser\Node;
 use PhpParser\Node\Stmt\Property;
 use PHPStan\Analyser\Scope;
-use PHPStan\Collectors\Collector;
+use PHPStan\Collectors\CollectorWithPaths;
 use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
 
 /**
  * @see \TomasVotruba\TypeCoverage\Rules\PropertyTypeCoverageRule
  */
-final class PropertyTypeDeclarationCollector implements Collector
+final class PropertyTypeDeclarationCollector implements CollectorWithPaths
 {
+    use TransformsTraitFilePath;
+
     /**
      * @return class-string<Node>
      */
